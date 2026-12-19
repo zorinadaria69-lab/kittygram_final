@@ -13,7 +13,7 @@ services:
       - pg_data:/var/lib/postgresql/data
 
   backend:
-    image: zorinadaria69-lab/kittygram_backend
+    image: sauvagee/kittygram_backend
     env_file: .env
     volumes:
       - static:/static
@@ -22,12 +22,12 @@ services:
       - db
 
   frontend:
-    image: zorinadaria69-lab/kittygram_frontend
+    image: sauvagee/kittygram_frontend
     volumes:
       - static:/static
 
   gateway:
-    image: zorinadaria69-lab/kittygram_gateway
+    image: sauvagee/kittygram_gateway
     ports:
       - "9000:80"
     volumes:

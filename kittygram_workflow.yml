@@ -73,21 +73,21 @@ jobs:
         with:
           context: ./backend
           push: true
-          tags: zorinadaria69-lab/kittygram_backend:latest
+          tags: sauvagee/kittygram_backend:latest
 
       - name: Build and push frontend
         uses: docker/build-push-action@v4
         with:
           context: ./frontend
           push: true
-          tags: zorinadaria69-lab/kittygram_frontend:latest
+          tags: sauvagee/kittygram_frontend:latest
 
       - name: Build and push gateway
         uses: docker/build-push-action@v4
         with:
           context: ./nginx
           push: true
-          tags: zorinadaria69-lab/kittygram_gateway:latest
+          tags: sauvagee/kittygram_gateway:latest
 
   notify:
     needs: build_and_push
