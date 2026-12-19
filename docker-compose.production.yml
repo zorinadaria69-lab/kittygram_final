@@ -1,0 +1,38 @@
+version: "3.8"
+
+volumes:
+  pg_data:
+  static:
+  media:
+
+services:
+  db:
+    image: postgres:13
+    env_file: .env
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  backend:
+    image: zorinadaria69-lab/kittygram_backend
+    env_file: .env
+    volumes:
+      - static:/static
+      - media:/media
+    depends_on:
+      - db
+
+  frontend:
+    image: zorinadaria69-lab/kittygram_frontend
+    volumes:
+      - static:/static
+
+  gateway:
+    image: zorinadaria69-lab/kittygram_gateway
+    ports:
+      - "9000:80"
+    volumes:
+      - static:/static
+      - media:/media
+    depends_on:
+      - backend
+      - frontend

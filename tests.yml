@@ -1,0 +1,3 @@
+tests:
+  - backend: cats.tests.CatModelTest
+  - frontend: npm test

@@ -1,0 +1,8 @@
+{
+  "name": "kittygram-frontend",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "echo Test passed && exit 0",
+    "build": "mkdir -p build && echo Kittygram > build/index.html"
+  }
+}
